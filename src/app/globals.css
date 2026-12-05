@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "@montaku/ui/styles/theme.css";
+@import "@montaku/ui/styles/shell.css";
+
+@source "../../../../packages/ui/src";
+
+html {
+  font-family: var(--font-sans);
+  background: var(--color-shell-0);
+  color: var(--color-on-shell);
+}

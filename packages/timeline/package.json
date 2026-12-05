@@ -1,0 +1,23 @@
+{
+  "name": "@montaku/timeline",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Timeline JSON (source of truth for Montaku Video): Zod schema and pure edit operations.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@montaku/config": "workspace:*",
+    "eslint": "^9.39.0",
+    "vitest": "^5.1.2"
+  }
+}
