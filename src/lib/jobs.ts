@@ -1,3 +1,5 @@
+import type { Asset } from "./assets";
+
 /** A generation job as the backend returns it (backend src/modules/video/jobs.ts). */
 export interface GenerationJob {
   id: string;
@@ -9,7 +11,7 @@ export interface GenerationJob {
   error: {
     code: "PROMPT_BLOCKED" | "PROVIDER_UNAVAILABLE" | "PROVIDER_ERROR" | "TIMEOUT";
   } | null;
-  asset: { id: string; name: string; mime: string; durationSec: number; url: string } | null;
+  asset: Asset | null;
   createdAt: string;
   finishedAt: string | null;
 }
