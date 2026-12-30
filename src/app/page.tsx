@@ -1,6 +1,6 @@
 import { emptyTimeline } from "@montaku/timeline";
 import { SealMark } from "@montaku/ui";
-import { QuotaLeft } from "../components/quota-left";
+import { QuotaUsedUp } from "../components/quota";
 
 /**
  * Editor shell at 1440×900 (docs/design/video/DESIGN.md §1): header 52, left 336, right 296,
@@ -17,7 +17,7 @@ export default function EditorShell() {
       </header>
       <aside className="shell-panel border-r p-4 text-sm" aria-label="Generate">
         Generate · Library · Uploads · Text · Audio
-        <QuotaLeft />
+        <QuotaUsedUp />
       </aside>
       <section className="bg-shell-0 grid place-items-center" aria-label="Preview">
         <div className="bg-shell-2 aspect-[9/16] h-[80%]" />
