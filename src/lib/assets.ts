@@ -60,3 +60,13 @@ export async function finalizeUpload(key: string, file: File): Promise<Asset> {
     thumbnailKey,
   });
 }
+
+/** The newest files of one kind in the viewer's library. */
+export async function listAssets(kind: Asset["kind"], signal: AbortSignal): Promise<Asset[]> {
+  const res = await fetch(`/api/assets?kind=${kind}&limit=30`, { signal, cache: "no-store" });
+  if (!res.ok) throw new ApiRequestError(res.status, undefined);
+  return ((await res.json()) as { items: Asset[] }).items;
+}
+
+/** Pictures a clip can start from. The backend refuses others, such as GIF. */
+export const FRAME_TYPES = ["image/png", "image/jpeg", "image/webp"];
