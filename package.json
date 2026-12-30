@@ -10,7 +10,7 @@
     "start": "next start --port 3001",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit && pnpm -r typecheck",
-    "test": "pnpm -r test",
+    "test": "vitest run --dir src && pnpm -r test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
@@ -37,7 +37,8 @@
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@10.33.0",
   "engines": {

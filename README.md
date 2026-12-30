@@ -28,7 +28,7 @@ Cần Node 22.12+ (CI dùng Node 24) và pnpm 10.
 | Lệnh          | Việc                                                                   |
 | ------------- | ---------------------------------------------------------------------- |
 | `pnpm check`  | Prettier → ESLint → typecheck → test → build, giống hệt CI             |
-| `pnpm test`   | Unit test của `packages/*` (timeline, core, ui)                        |
+| `pnpm test`   | Unit test của `src` và `packages/*` (timeline, core, ui)               |
 | `pnpm format` | Prettier ghi lại file (hook pre-commit cũng tự chạy cho file đã stage) |
 
 ## Cấu trúc
