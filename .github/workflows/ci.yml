@@ -54,6 +54,11 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      # PostHog, US region, the project of frontend-prompts. Public: every visitor's browser gets it.
+      NEXT_PUBLIC_POSTHOG_KEY: phc_pbzSJuywY3rLCK6J7doKXZSZHLoLxUAgWGYqLDwgP9QV
+      # Optional: with both, the build sends its source maps to PostHog (next.config.ts).
+      POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
+      POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
     steps:
       - uses: actions/checkout@v4
         with:
