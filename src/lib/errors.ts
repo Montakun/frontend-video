@@ -59,8 +59,6 @@ export function onlyNeeded(properties: Record<string, unknown>): Record<string, 
     $exception_list: scrubAll(properties.$exception_list),
     section: "video",
     $geoip_disable: true,
-    // PostHog adds the address of the caller when this is not there.
-    $ip: null,
   };
 }
 

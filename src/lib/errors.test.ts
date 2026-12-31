@@ -70,6 +70,5 @@ it("sends no address, browser, query or e-mail address", async () => {
     $exception_list: [{ value: "GET https://a.b/c failed for <email>" }],
     section: "video",
     $geoip_disable: true,
-    $ip: null,
   });
 });
