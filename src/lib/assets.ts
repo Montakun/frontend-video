@@ -1,4 +1,4 @@
-import { ApiRequestError } from "./api";
+import { ApiRequestError, post } from "./api";
 import { readMediaMetadata } from "./media-metadata";
 
 /** A file in the library, as the backend returns it (backend src/modules/assets). */
@@ -16,15 +16,19 @@ export interface Asset {
   createdAt: string;
 }
 
-async function post<T>(path: string, body: object): Promise<T> {
-  const res = await fetch(path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const json = await res.json().catch(() => null);
-  if (!res.ok) throw new ApiRequestError(res.status, json?.error?.code);
-  return json as T;
+/** The viewer's pictures, newest first. `cursor` is `nextCursor` of the page before. */
+export async function fetchPictures(cursor: string | null, signal: AbortSignal) {
+  const query = new URLSearchParams({ kind: "image", limit: "12", ...(cursor ? { cursor } : {}) });
+  const res = await fetch(`/api/assets?${query}`, { signal, cache: "no-store" });
+  if (!res.ok) throw new ApiRequestError(res.status, undefined);
+  return (await res.json()) as { items: Asset[]; nextCursor: string | null };
+}
+
+/** The bytes of a picture in the library. Storage must allow this site to read it (CORS). */
+export async function downloadPicture({ url, name, mime }: Asset): Promise<File> {
+  const res = await fetch(url);
+  if (!res.ok) throw new ApiRequestError(res.status, undefined);
+  return new File([await res.blob()], name, { type: mime });
 }
 
 /** Sends a file straight to storage and returns its key. It is not in the library yet. */

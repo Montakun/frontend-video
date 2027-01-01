@@ -8,6 +8,9 @@ export interface GenerationJob {
   prompt: string;
   duration: 5 | 8;
   aspect: "16:9" | "9:16";
+  imageAssetId: string | null;
+  /** An earlier clip of the same request, handed out again: free, not one of today's shots. */
+  cached: boolean;
   error: {
     code: "PROMPT_BLOCKED" | "PROVIDER_UNAVAILABLE" | "PROVIDER_ERROR" | "TIMEOUT";
   } | null;
