@@ -9,6 +9,8 @@ interface QuotaScope {
 /** GET /api/generate: what the Generate panel shows before anything is sent. */
 export interface GenerateOptions {
   quota: { user: QuotaScope; team: QuotaScope | null; resetAt: string };
+  /** The current model can start from a picture: show the first-frame picker. */
+  imageToVideo: boolean;
 }
 
 export async function fetchGenerateOptions(signal: AbortSignal): Promise<GenerateOptions> {
