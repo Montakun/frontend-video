@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro, IBM_Plex_Mono } from "next/font/google";
 import type { ReactNode } from "react";
+import { ErrorWatch } from "../components/error-watch";
 import "./globals.css";
 
 const ui = Be_Vietnam_Pro({
@@ -19,7 +20,10 @@ export const metadata: Metadata = { title: "Montaku Video" };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${ui.variable} ${mono.variable}`}>
-      <body className="shell min-h-screen">{children}</body>
+      <body className="shell min-h-screen">
+        {children}
+        <ErrorWatch />
+      </body>
     </html>
   );
 }
