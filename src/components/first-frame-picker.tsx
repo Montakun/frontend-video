@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { finalizeUpload, putLibraryFile, type Asset } from "../lib/assets";
+import { ApiRequestError } from "../lib/api";
+import { downloadPicture, finalizeUpload, putLibraryFile, type Asset } from "../lib/assets";
 import { fitsAspect, type Aspect } from "../lib/crop";
 import { CropDialog } from "./crop-dialog";
 import { CloseIcon, PictureIcon } from "./icons";
+import { PictureLibrary } from "./picture-library";
 
 const TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_MB = 10;
@@ -12,6 +14,8 @@ const RULE = `Use JPG, PNG or WebP, up to ${MAX_MB} MB.`;
 
 type Step =
   | { is: "ready" }
+  | { is: "browsing" }
+  | { is: "opening"; name: string }
   | { is: "cropping"; picture: HTMLImageElement; file: File }
   | { is: "uploading"; name: string }
   | { is: "refused"; name: string; why: string };
@@ -25,7 +29,7 @@ async function openPicture(file: File): Promise<HTMLImageElement> {
 
 /**
  * The picture a shot starts from (Figma D01, D23 to D26). A picture of another shape is cut to the
- * project's first. Uploaded pictures are in the library too; send the id as `imageAssetId` to
+ * project's first. It is uploaded, or chosen from the library. Uploaded pictures are in the library too; send the id as `imageAssetId` to
  * POST /api/generate. `available` is `imageToVideo` of useGenerateOptions().
  */
 export function FirstFramePicker({
@@ -62,8 +66,34 @@ export function FirstFramePicker({
     try {
       onChange(await finalizeUpload(await putLibraryFile(file, file.name), file));
       setStep({ is: "ready" });
+    } catch (err) {
+      const why =
+        err instanceof ApiRequestError && err.status === 429
+          ? "You have uploaded a lot today. Try again tomorrow, or choose from your library."
+          : "The upload did not work. Try again.";
+      setStep({ is: "refused", name: file.name, why });
+    }
+  }
+
+  /** One of the right shape is used as it is; another is cut, and the cut is uploaded. */
+  async function chooseFromLibrary(asset: Asset) {
+    if (
+      asset.width &&
+      asset.height &&
+      fitsAspect({ width: asset.width, height: asset.height }, aspect)
+    ) {
+      onChange(asset);
+      return setStep({ is: "ready" });
+    }
+    setStep({ is: "opening", name: asset.name });
+    try {
+      await choose(await downloadPicture(asset));
     } catch {
-      setStep({ is: "refused", name: file.name, why: "The upload did not work. Try again." });
+      setStep({
+        is: "refused",
+        name: asset.name,
+        why: "This picture could not be opened. Try again.",
+      });
     }
   }
 
@@ -90,6 +120,7 @@ export function FirstFramePicker({
       />
     );
   if (step.is === "uploading") return <Card name={step.name} note="Uploading…" />;
+  if (step.is === "opening") return <Card name={step.name} note="Opening…" />;
   if (value)
     return (
       <Card
@@ -116,6 +147,20 @@ export function FirstFramePicker({
           }}
         />
       </label>
+      {step.is === "browsing" ? (
+        <PictureLibrary
+          onChoose={(asset) => void chooseFromLibrary(asset)}
+          onClose={() => setStep({ is: "ready" })}
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setStep({ is: "browsing" })}
+          className="text-on-shell-muted hover:text-on-shell mt-2 text-xs underline underline-offset-2"
+        >
+          Or choose one from your library
+        </button>
+      )}
       {step.is === "cropping" && (
         <CropDialog
           picture={step.picture}
