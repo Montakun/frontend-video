@@ -56,3 +56,4 @@ packages/config     tsconfig và ESLint dùng chung
   ```
   CI chạy lại các bước kiểm tra, rồi deploy lên Vercel. Tag không nằm trên `main` thì CI không deploy.
 - **Cài đặt một lần cho deploy:** tạo project Vercel cho repo này, đặt env theo `.env.example`, rồi thêm ba secret vào GitHub (Settings → Secrets and variables → Actions): `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. File `vercel.json` tắt tự deploy theo git.
+- **Lỗi trên trình duyệt** gửi về PostHog (`src/lib/errors.ts`), chung project với frontend-prompts và mang `section: video`. Không gửi email, địa chỉ trang hay thông tin trình duyệt; tôn trọng Do Not Track. IP bị bỏ nhờ mục "Discard client IP data" của project PostHog, mục này phải luôn bật. Chỉ bản deploy có key. Muốn lỗi hiện đúng file và tên hàm thì thêm secret `POSTHOG_API_KEY` (key cá nhân `phx_…`, chỉ cần quyền `error_tracking:write`) và variable `POSTHOG_PROJECT_ID` vào GitHub.
