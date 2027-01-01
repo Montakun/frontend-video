@@ -1,3 +1,4 @@
+import { ApiRequestError } from "./api";
 import { readMediaMetadata } from "./media-metadata";
 
 /** A file in the library, as the backend returns it (backend src/modules/assets). */
@@ -13,17 +14,6 @@ export interface Asset {
   url: string;
   thumbnailUrl: string | null;
   createdAt: string;
-}
-
-export class ApiRequestError extends Error {
-  constructor(
-    readonly status: number,
-    /** The backend's error code, e.g. PAYLOAD_TOO_LARGE. */
-    readonly code: string | undefined,
-  ) {
-    super(`HTTP ${status}${code ? ` ${code}` : ""}`);
-    this.name = "ApiRequestError";
-  }
 }
 
 async function post<T>(path: string, body: object): Promise<T> {
